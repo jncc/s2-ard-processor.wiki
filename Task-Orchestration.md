@@ -43,6 +43,15 @@ If we assume we have a medium term storage blob which is filled with raw data pr
 
 ## Job Spec Creation
 
+### Steps
+
+ - Get all existing raw products => `available-list`
+ - Get all current job-specs and extract files in them => `currently-processing`
+ - Figure out current `to-process` => `available-list` - `currently-processing`
+ - Start to produce job-specs from `to-process`
+   - S1 => single input => single job-spec
+   - S2 => group swath into job-spec => completeness check? process after x time waited for completeness?
+
 ### Job-Spec JSON representation
 
 ```json
