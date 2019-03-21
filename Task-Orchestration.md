@@ -1,5 +1,3 @@
-# Orchestration
-
 If we assume we have a medium term storage blob which is filled with raw data products, how do we process that into a derived or final product? 
 
 ## State Folders
@@ -59,3 +57,22 @@ for spec in current:
             else:
                 # Append job spec to actionable jobs
 ```
+
+For each actionable job we then need to set up the environment for running the process;
+
+   - Copy job-spec in `current` to `processing` 
+     - Increment `attempted` count
+   - Create machine
+   - Move static files to relevant mounted `/static` folder
+   - Move input files to relevant mounted `/raw` folder
+   - Pull docker container [`processor`] to machine
+   - Execute docker container with mounted files
+     - On success
+       - Remove input raw files from medium term storage
+       - Move `/output` folder contents to long term storage
+       - Move job-spec from `current` to `processed`
+       - Remove job-spec from `current`
+     - On failure
+       - Update `processing` job-spec with error output
+       - Copy changes to `current`
+       - If `attempted` > x copy job-spec from `current` to `errored`
