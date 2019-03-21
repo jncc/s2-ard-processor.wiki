@@ -52,7 +52,7 @@ for spec in current:
             # Do not progress job, it has become errored and requires manual intervention
         else:        
             if spec in processing:
-                if spec.attempted > processing_spec.attempted:
+                if spec.attempts > processing_spec.attempts:
                     # Append job spec to actionable jobs => we have attempted before but not finished
                 else:
                     # Do not progress job => already processing? how do we check this?
