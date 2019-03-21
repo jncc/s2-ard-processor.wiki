@@ -15,6 +15,20 @@
 `errored.json` <= errored downloads (with error message)
 `download-retry-limit-reached.json` <= errored downloads that have been retried > x times
 
+## Steps
+
+ - Query opensearch api for `latest-data` from search window (now - 3 days) 
+ - Get previous run's `latest-data` => `previously-found`
+ - Get previous run's `downloaded` => `previously-downloaded`
+ - Get previous run's `download-retry-limit-reached` => `download-retry-limit-reached`
+ - Combine these to get the `currently-wanted` list ((`latest-data` + `previously-found`) - `previously-downloaded` - `download-retry-limit-reached`)
+ - For each product in `currently-wanted` attempt to download
+   - On success
+     - copy to medium term storage
+     - add to `downloaded`
+   - On failure
+     - add to `errored`, if attempt > x move to `download-retry-limit-reached`
+
 # Processing
 
 If we assume we have a medium term storage blob which is filled with raw data products, how do we process that into a derived or final product? 
