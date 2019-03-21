@@ -1,0 +1,61 @@
+# Orchestration
+
+If we assume we have a medium term storage blob which is filled with raw data products, how do we process that into a derived or final product? 
+
+## State Folders
+
+ - `current` - All current job-specs, this includes tasks which have been run to completion already
+ - `processing` - Tasks which have started to be processed but not yet completed
+ - `processed` - Tasks which have been completed
+ - `errored` - Tasks which have hit a max retry limit
+ - `published` - _Potentially not part of this orchestration to publish but we should consider how this works_
+
+## Job Spec Creation
+
+### Job-Spec JSON representation
+
+```json
+{
+    "processId": "process-id-assigned",
+    "processor": "jncc/s2-ard-processor@0.0.1 => the processor to be used during processing",
+    "staticFiles": {
+        "staticFiles": "A key pair list of static files that are required for this processing step",
+        "dem": "/path/to/dem/in/long-term-storage.kea",
+        "projwkt": "/path/to/projwkt/in/long-term-storage.kea"
+    },
+    "inputFiles": [
+        "a-list-of-all-input-files",
+        "x",
+        "y",
+        "z",
+        "..."
+    ],
+    "attempts": "0 => the number of attempts at processing this job",
+    "errors": [
+        {
+            "errorObj": "a description of the error that has occurred in a previous run"
+        }
+    ]
+}
+```
+
+## Job Spec Runner
+
+If we assume the previous step is putting its job-specs into a `current` folder structure as defined above (each job-spec is given a unique name so it can't clash with out specs)
+
+```python
+for spec in current:
+    if spec in processed:
+        # Do not progress job, we are already done
+    else:
+        if spec in errored:
+            # Do not progress job, it has become errored and requires manual intervention
+        else:        
+            if spec in processing:
+                if spec.attempted > processing_spec.attempted:
+                    # Append job spec to actionable jobs => we have attempted before but not finished
+                else:
+                    # Do not progress job => already processing? how do we check this?
+            else:
+                # Append job spec to actionable jobs
+```
