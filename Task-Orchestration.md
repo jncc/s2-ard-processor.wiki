@@ -64,7 +64,7 @@ For each actionable job we then need to set up the environment for running the p
      - Increment `attempted` count
    - Create machine
    - Move static files to relevant mounted `/static` folder
-   - Move input files to relevant mounted `/raw` folder
+   - Move input files to relevant mounted `/raw` folder (symlink files if possible, recover them from tape storage, move them to folder if no other way)
    - Pull docker container [`processor`] to machine
    - Execute docker container with mounted files
      - On success
@@ -76,3 +76,10 @@ For each actionable job we then need to set up the environment for running the p
        - Update `processing` job-spec with error output
        - Copy changes to `current`
        - If `attempted` > x copy job-spec from `current` to `errored`
+
+## Publishing
+
+There are likely to be several end locations for each product, so will tasks may split out more as appropriate;
+
+ - For each job-spec in `processed` but not in `published`
+ - Initiate publishing task(s) to move files to final resting locations
