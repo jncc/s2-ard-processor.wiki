@@ -1,3 +1,22 @@
+# Acquisition
+
+## State files
+
+### Inputs
+
+`currently-available-from-source.json`
+`previously-available-from-source.json` <= previous `currently-available-from-source.json`
+`previously-downloaded.json` <= previous `downloaded.json`
+`currently-downloadable-products.json` <= `(available-from-source.json + previously-available-from-srouce.json) - previously-downloaded.json`
+
+### Outputs
+
+`downloaded.json` <= successful downloads
+`errored.json` <= errored downloads (with error message)
+`download-retry-limit-reached.json` <= errored downloads that have been retried > x times
+
+# Processing
+
 If we assume we have a medium term storage blob which is filled with raw data products, how do we process that into a derived or final product? 
 
 ## State Folders
