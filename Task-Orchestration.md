@@ -4,16 +4,16 @@
 
 ### Inputs
 
-`currently-available-from-source.json`
-`previously-available-from-source.json` <= previous `currently-available-from-source.json`
-`previously-downloaded.json` <= previous `downloaded.json`
-`currently-downloadable-products.json` <= `(available-from-source.json + previously-available-from-srouce.json) - previously-downloaded.json`
+ - `currently-available-from-source.json`
+ - `previously-available-from-source.json` <= previous `currently-available-from-source.json`
+ - `previously-downloaded.json` <= previous `downloaded.json`
+ - `currently-downloadable-products.json` <= `(available-from-source.json + previously-available-from-srouce.json) - previously-downloaded.json`
 
 ### Outputs
 
-`downloaded.json` <= successful downloads
-`errored.json` <= errored downloads (with error message)
-`download-retry-limit-reached.json` <= errored downloads that have been retried > x times
+ - `downloaded.json` <= successful downloads
+ - `errored.json` <= errored downloads (with error message)
+ - `download-retry-limit-reached.json` <= errored downloads that have been retried > x times
 
 ## Steps
 
