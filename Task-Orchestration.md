@@ -18,7 +18,7 @@
 ## Steps
 
  - Query opensearch api for `latest-data` from search window (now - 3 days) 
- - Get previous run's `latest-data` => `previously-found`
+ - Get previous run's `currently-wanted` => `previously-wanted`
  - Get previous run's `downloaded` => `previously-downloaded`
  - Get previous run's `download-retry-limit-reached` => `download-retry-limit-reached`
  - Combine these to get the `currently-wanted` list ((`latest-data` + `previously-found`) - `previously-downloaded` - `download-retry-limit-reached`)
